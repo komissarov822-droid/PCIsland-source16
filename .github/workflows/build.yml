@@ -1,0 +1,30 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 8.0.x }
+      - run: dotnet publish PCIsland.csproj -c Release -r win-x64 --self-contained -o publish
+      - run: Invoke-WebRequest https://github.com/GameTechDev/PresentMon/releases/download/v2.3.0/PresentMon-2.3.0-x64.exe -OutFile publish/PresentMon.exe
+      - run: git clone --depth 1 https://github.com/teamspeak/ts3client-pluginsdk sdk
+      - name: Build TeamSpeak plugin
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+          mkdir pkg\plugins
+          cl /nologo /LD /O2 /MT /W3 /utf-8 /I sdk\include teamspeak-plugin\plugin.c /Fe:pkg\plugins\pcisland_win64.dll /link /IMPLIB:plugin.lib || exit /b 1
+          dumpbin /exports pkg\plugins\pcisland_win64.dll | findstr ts3plugin_onTalkStatusChangeEvent || exit /b 1
+          del pkg\plugins\*.lib pkg\plugins\*.exp 2>nul
+          copy teamspeak-plugin\package.ini pkg\
+      - run: |
+          Compress-Archive -Path pkg/* -DestinationPath plugin.zip
+          Copy-Item plugin.zip publish/PCIsland.ts3_plugin
+      - uses: actions/upload-artifact@v4
+        with: { name: PCIsland-TeamSpeak-plugin, path: publish/PCIsland.ts3_plugin }
+      - run: choco install innosetup -y --no-progress
+      - run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" setup.iss'
+      - uses: actions/upload-artifact@v4
+        with: { name: PCIslandSetup, path: Output/PCIslandSetup.exe }
