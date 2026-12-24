@@ -1,0 +1,4 @@
+PC Island v20
+
+- TeamSpeak 3 integration: speaker list under the island, settings switch and plugin status.
+- TeamSpeak plugin (API 26, x64), built and packaged by GitHub Actions.

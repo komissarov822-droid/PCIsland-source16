@@ -1,0 +1,5 @@
+PC Island v16
+
+- Fullscreen game overlay: reasserts the island window as topmost without taking focus; fullscreen bounds detection now allows a 2 px tolerance.
+- Game ping: removed the fixed 1.1.1.1 target. PC Island now looks for established TCP connections owned by the detected game process and pings the remote server IP.
+- Server endpoint discovery is refreshed periodically. If no matching connection is found or the server blocks ICMP, ping is shown as unavailable (—).

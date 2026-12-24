@@ -1,0 +1,4 @@
+PC Island v13
+- Removed the countdown timer section and its countdown logic.
+- Kept the stopwatch in the clock section.
+- Preserved the remaining features from v12.

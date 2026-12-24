@@ -1,0 +1,5 @@
+PC Island v19
+
+- Removed the Discord and TeamSpeak integrations and their local UDP voice-activity receiver.
+- Removed the active-speaker indicator from the island UI and restored the normal top position.
+- Kept the rest of the application features unchanged.

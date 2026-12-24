@@ -1,0 +1,5 @@
+PC Island v14
+- Removed the stopwatch section and all stopwatch controls/state.
+- Removed the timer tab completely.
+- Reindexed the remaining tabs: Games, Clipboard, and Settings.
+- Removed the obsolete countdown-based island sizing reference.

@@ -1,0 +1,3 @@
+PC Island v21
+
+- Fixed a crash when the TeamSpeak plugin connected (the pipe listener ran outside the UI thread).
